@@ -1,0 +1,18 @@
+name: Verify NEO
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run --frozen ruff format --check neo tests
+      - run: uv run --frozen ruff check neo tests
+      - run: uv run --frozen python -m pytest -q
+      - run: node --check neo/web/ui.js

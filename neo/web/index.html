@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEO • Shift assistant</title>
+  <link rel="stylesheet" href="./ui.css">
+  <script src="./ui.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="./" aria-label="NEO home">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M1 8V1h7l16 16V1h7v23l-7 7L8 15v16H1z"/>
+      </svg>NEO
+    </a>
+    <span class="demo">Synthetic data</span>
+    <button id="logout" type="button" hidden>Disconnect</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow">Shift assistant</div>
+      <h1>Ask about the plan.</h1>
+      <p>Trace a part to the aircraft that depend on it, check a planned finish or compare job definitions.</p>
+    </div>
+    <section id="gate" aria-labelledby="title">
+      <h2 id="title">Connect to NEO</h2>
+      <form id="connect" autocomplete="off">
+        <label for="key">Access token</label>
+        <div class="row">
+          <input id="key" type="password" required autocomplete="off" aria-describedby="privacy">
+          <button type="submit">Connect <span aria-hidden="true">→</span></button>
+        </div>
+        <small id="privacy">NEO keeps this token in memory until you disconnect or reload.</small>
+      </form>
+    </section>
+    <div id="desk" hidden>
+      <section aria-labelledby="starter">
+        <div class="row"><h2 id="starter">Try a question</h2>
+          <button class="text" id="clear" type="button" hidden>Clear chat</button>
+        </div>
+        <div id="examples"></div>
+      </section>
+      <div id="messages" role="log" aria-label="Questions and answers"></div>
+      <form id="ask" autocomplete="off">
+        <label for="question">Your question</label>
+        <div class="row">
+          <input id="question" placeholder="Ask about ET-1043" required minlength="2" maxlength="500">
+          <button type="submit">Ask <span aria-hidden="true">↑</span></button>
+        </div>
+      </form>
+    </div>
+    <p id="notice" role="status"></p>
+    <footer>
+      <div class="eyebrow">Read-only sources</div>
+      <ul>
+        <li><strong>NEXUS</strong>Part dependencies</li>
+        <li><strong>FOCUS</strong>Planning snapshot</li>
+        <li><strong>BLACKBOX</strong>Demo definitions</li>
+      </ul>
+      <small>Each question is independent. Include the part number when asking about an aircraft.</small>
+    </footer>
+  </main>
+</body>
+</html>
